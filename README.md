@@ -21,8 +21,7 @@ The analysis is descriptive: it identifies patterns of decoupling but does not e
 | Source | Data used | Role in the analysis |
 |---|---|---|
 | **BNPE** (Banque Nationale des Prélèvements quantitatifs en Eau), accessed through [data.gouv.fr](https://www.data.gouv.fr/fr/datasets/67cad6eb1b824c076b3a4b79/) | Annual water withdrawals by region and use, in m³ | Agricultural water withdrawals, combining surface water and groundwater |
-| **Agreste** — regional agricultural economic accounts, 
-accessed through https://agreste.agriculture.gouv.fr/agreste-web/disaron/REAA-SeriesLongues/detail/| Agricultural production excluding subsidies, including annual volume indices | Estimate agricultural production in constant 2010 euros |
+| **Agreste** — regional agricultural economic accounts,accessed through https://agreste.agriculture.gouv.fr/agreste-web/disaron/REAA-SeriesLongues/detail/| Agricultural production excluding subsidies, including annual volume indices | Estimate agricultural production in constant 2010 euros |
 | **French regional boundaries (GeoJSON)** | Geographic boundaries and region codes | Maps and geographic matching |
 
 The water indicator covers **withdrawals subject to abstraction fees**. Withdrawals are not equivalent to water consumption.
@@ -86,20 +85,42 @@ Project Vicente 2026/
 
 The notebook is the main deliverable and contains the data preparation, visualizations, regional analysis, sensitivity tests, discussion, limitations, and conclusion.
 
+
 ## How to run
 
-1. Clone or download the repository and open the project folder in **VS Code**.
-2. Create a Python environment and install the packages used in the notebook:
+### Prerequisites
 
-   ```bash
-   python -m pip install pandas numpy matplotlib geopandas mapclassify openpyxl jupyter ipykernel
-   ```
+- Git
+- uv
+- VS Code with the Python and Jupyter extensions
 
-3. Ensure the three source files listed above are available under `data/raw/`. If they are not included in the repository, obtain them from the cited sources.
-4. Open `notebooks/analysis.ipynb` and select the project's Python kernel.
-5. Run the notebook from top to bottom (**Restart Kernel and Run All Cells**).
+### Installation
 
-The notebook uses relative paths such as `../data/raw`, so run it with `notebooks/` as its working directory.
+Clone the public repository:
+
+```bash
+git clone https://github.com/vicentef-cmyk/DataScProject.git
+cd DataScProject
+```
+
+Install the project dependencies:
+
+```bash
+uv sync --locked
+```
+
+Ensure that the three original datasets are available in `data/raw/`.
+
+Open `notebooks/analysis.ipynb` in VS Code and select the Python interpreter located in the project's `.venv` environment.
+
+Restart the kernel and run all cells.
+
+The notebook uses relative paths from the `notebooks/` directory.
+
+## Repository
+
+https://github.com/vicentef-cmyk/DataScProject
+
 
 ## Limitations
 
@@ -115,4 +136,4 @@ Python · Pandas · Matplotlib · GeoPandas · Jupyter Notebook · VS Code · Gi
 
 ## Further research
 
-Future work could incorporate regional precipitation, temperature, drought indicators, irrigated area, crop mix, and water-management policies to investigate **why** decoupling patterns differ among French regions.
+Future work could incorporate regional precipitation, temperature, drought indicators, irrigated area, crop mix, and water-management policies to investigate **why** decoupling patterns differ among French regions. Also **why** water efficiency decreased everywhere in 2019/2020.   
